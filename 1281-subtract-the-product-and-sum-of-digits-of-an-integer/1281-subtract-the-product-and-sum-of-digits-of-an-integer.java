@@ -1,13 +1,16 @@
 class Solution {
+    int product = 1;
+    int sum =0;
     public int subtractProductAndSum(int n) {
-          int pro = 1;
-          int sum = 0;
-          while(n>0) {
-            int digit = n % 10;
-            pro *= digit;
-            sum += digit;
-            n /= 10;
-          }
-          return pro -sum;
+        helper(n);
+        return product-sum;
+    }
+
+    void helper(int n){
+        if(n==0) return;
+        int d = n%10;
+        product*=d;
+        sum+=d;
+        helper(n/10);
     }
 }
